@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>파일 확장자 차단</title>
+<style>
+  .tag {
+    display: inline-block;
+    background-color: #e0e0e0;
+    padding: 4px 8px;
+    margin: 2px;
+    border-radius: 4px;
+  }
+  .tag button {
+    margin-left: 4px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<h3>고정 확장자</h3>
+<label><input type="checkbox" value="bat"> bat</label>
+<label><input type="checkbox" value="cmd"> cmd</label>
+<label><input type="checkbox" value="com"> com</label>
+<label><input type="checkbox" value="cpl"> cpl</label>
+<label><input type="checkbox" value="exe"> exe</label>
+<label><input type="checkbox" value="scr"> scr</label>
+<label><input type="checkbox" value="js"> js</label>
+
+<h3>커스텀 확장자</h3>
+<input type="text" id="customInput" placeholder="확장자 입력">
+<button id="addBtn">추가</button>
+
+<div id="tagContainer"></div>
+
+<script>
+const input = document.getElementById("customInput");
+const addBtn = document.getElementById("addBtn");
+const tagContainer = document.getElementById("tagContainer");
+
+addBtn.addEventListener("click", () => {
+  const value = input.value.trim();
+  if(value === "") return;
+
+  // 태그 만들기
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = value;
+
+  const removeBtn = document.createElement("button");
+  removeBtn.textContent = "X";
+  removeBtn.onclick = () => tagContainer.removeChild(tag);
+  tag.appendChild(removeBtn);
+
+  tagContainer.appendChild(tag);
+  input.value = "";
+});
+</script>
+</body>
+</html>
