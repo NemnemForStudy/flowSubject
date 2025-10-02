@@ -35,6 +35,11 @@ function createBox(ext) {
             console.error("DB 삭제 오류:", err);
         }
         boxContainer.removeChild(box);
+
+        const relatedCheckbox = Array.from(fixedCheckBoxes)
+                                    .find(cd => cd.value === ext);
+
+        if(relatedCheckbox) relatedCheckbox.checked = false;
         updateCounter();
     });
 
