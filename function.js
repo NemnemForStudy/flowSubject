@@ -62,6 +62,17 @@ async function addBox() {
     if (!inputValue) { alert("확장자를 입력해주세요"); return; }
     if (inputValue.length > 20) { alert("확장자의 최대 길이는 20자리입니다."); return; }
 
+    const currentCount = Array.from(boxContainer.children)
+                            .filter(child => child.tagName === 'SPAN')
+                            .length;
+    
+    console.log("currentCount : ", currentCount);
+
+    if(currentCount >= 200) {
+        alert("최대 200개까지만 추가 할 수 있습니다.");
+        return;
+    }
+
     if(Array.from(boxContainer.children).some(b => b.dataset.ext === inputValue)) {
         alert("이미 추가된 확장자입니다.");
         return;
@@ -89,11 +100,20 @@ input.addEventListener('keydown', (e) => {
 });
 
 // 고정 체크박스 DB 연동
+// 이미 추가가 되어 있으면 추가 안되게
+// 최대 200개만 추가 되게
 const fixedCheckBoxes = document.querySelectorAll('.css input[type="checkbox"]');
 fixedCheckBoxes.forEach(box => {
     box.addEventListener('change', async (e) => {
         const value = e.target.value;
         const url = e.target.checked ? '/save-extension' : '/delete-extension';
+        
+        // 이미 추가가 되어 있으면 체크 안되게
+        if(e.target.checked && Array.from(boxContainer.children).some(b => b.dataset.ext === value)) {
+            alert("이미 추가된 확장자입니다.");
+            e.target.checked = false;
+            return;
+        }
         try {
             const res = await fetch(url, {
                 method: 'POST',
@@ -105,14 +125,19 @@ fixedCheckBoxes.forEach(box => {
         } catch(err) {
             console.error("서버 오류: ", err);
         }
-        if(e.target.checked){
-            createBox(value);
+        if(e.target.checked) {
+            if(!Array.from(boxContainer.children).some(b => b.dataset.ext === value)) {
+                createBox(value);
+            }
         } else {
             const targetBox = Array.from(boxContainer.children)
                                 .find(b => b.dataset.ext === value);
-            if(targetBox) boxContainer.removeChild(targetBox);
+            if(targetBox) {
+                boxContainer.removeChild(targetBox);
+                 updateCounter(); // 체크/체크해제 후 개수 업데이트
+            }
         }
-        updateCounter(); // 체크/체크해제 후 개수 업데이트
+       
     });
 });
 

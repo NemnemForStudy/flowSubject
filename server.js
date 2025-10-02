@@ -50,9 +50,10 @@ app.post('/delete-extension', async(req, res) => {
 })
 
 // 서버에 저장된 확장자 불러오는 API
+// 역순으로 해줌
 app.get('/get-extensions', async(req, res) => {
   try {
-    const result = await pool.query("SELECT extension_value FROM file_extension");
+    const result = await pool.query("SELECT extension_value FROM file_extension ORDER BY id DESC");
     const extensions = result.rows.map(row => row.extension_value);
     res.json({ success: true, extensions });
   } catch(err) {
