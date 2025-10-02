@@ -4,57 +4,64 @@
 <meta charset="UTF-8">
 <title>파일 확장자 차단</title>
 <style>
-  .tag {
-    display: inline-block;
-    background-color: #e0e0e0;
-    padding: 4px 8px;
-    margin: 2px;
-    border-radius: 4px;
+  h2, h3, h5 {
+    margin: 5px 0;  /* 기본 위/아래 여백 줄이기 */
   }
-  .tag button {
-    margin-left: 4px;
-    cursor: pointer;
+
+  .css {
+    display: flex;       /* 자식 요소 가로 배치 */
+    align-items: center; /* 세로 중앙 정렬 */
+    gap: 10px;           /* 요소 간 간격 */
+    margin-bottom: 10px; /* div 사이 간격 */
   }
+
+  #customInput, #addBtn {
+    height: 18px;        /* input, button 동일 높이 */
+    line-height: 18px;
+  }
+
+  #boxContainer {
+    width: 50%;
+    height: 50vh;
+    margin-left: 106px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    overflow-y: auto;  /* 내용이 많으면 스크롤 */
+    background-color: white;
+}
 </style>
-</head>
-<body>
-<h3>고정 확장자</h3>
-<label><input type="checkbox" value="bat"> bat</label>
-<label><input type="checkbox" value="cmd"> cmd</label>
-<label><input type="checkbox" value="com"> com</label>
-<label><input type="checkbox" value="cpl"> cpl</label>
-<label><input type="checkbox" value="exe"> exe</label>
-<label><input type="checkbox" value="scr"> scr</label>
-<label><input type="checkbox" value="js"> js</label>
 
-<h3>커스텀 확장자</h3>
-<input type="text" id="customInput" placeholder="확장자 입력">
-<button id="addBtn">추가</button>
+<hr />
+<div style="margin-left: 10px;">
+  <h2>⦾ 파일 확장자 차단</h2>
+  <hr style="border: 1px solid black;">
+  <h3>파일 확장자에 따라 특정 형식의 파일을 첨부하거나 전송하지 못하도록 제한</h3>
+  
+  <div class="css">
+    <h5 class="fixed">고정 확장자</h5>
+    <div style="display:flex; gap:10px;">
+      <label><input type="checkbox" value="bat"> bat</label>
+      <label><input type="checkbox" value="cmd"> cmd</label>
+      <label><input type="checkbox" value="com"> com</label>
+      <label><input type="checkbox" value="cpl"> cpl</label>
+      <label><input type="checkbox" value="exe"> exe</label>
+      <label><input type="checkbox" value="scr"> scr</label>
+      <label><input type="checkbox" value="js"> js</label>
+    </div>
+  </div>
 
-<div id="tagContainer"></div>
+  <div class="css">
+    <h5 class="fixed">커스텀 확장자</h5>
+    <input type="text" id="customInput" placeholder="확장자 입력">
+    <button id="addBtn">+추가</button>
+  </div>
 
-<script>
-const input = document.getElementById("customInput");
-const addBtn = document.getElementById("addBtn");
-const tagContainer = document.getElementById("tagContainer");
+  
+  <div id="boxContainer">
+    <div id="boxCounter"></div>
+  </div>
+</div>
 
-addBtn.addEventListener("click", () => {
-  const value = input.value.trim();
-  if(value === "") return;
-
-  // 태그 만들기
-  const tag = document.createElement("span");
-  tag.className = "tag";
-  tag.textContent = value;
-
-  const removeBtn = document.createElement("button");
-  removeBtn.textContent = "X";
-  removeBtn.onclick = () => tagContainer.removeChild(tag);
-  tag.appendChild(removeBtn);
-
-  tagContainer.appendChild(tag);
-  input.value = "";
-});
-</script>
+<script src="/function.js"></script>
 </body>
 </html>
