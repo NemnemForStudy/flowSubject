@@ -66,8 +66,6 @@ async function addBox() {
                             .filter(child => child.tagName === 'SPAN')
                             .length;
     
-    console.log("currentCount : ", currentCount);
-
     if(currentCount >= 200) {
         alert("최대 200개까지만 추가 할 수 있습니다.");
         return;
@@ -108,6 +106,11 @@ fixedCheckBoxes.forEach(box => {
         const value = e.target.value;
         const url = e.target.checked ? '/save-extension' : '/delete-extension';
         
+        if(boxContainer.children.length >= 200) {
+            alert("200개까지만 추가할 수 있습니다.");
+            e.target.checked = false;
+            return;
+        }
         // 이미 추가가 되어 있으면 체크 안되게
         if(e.target.checked && Array.from(boxContainer.children).some(b => b.dataset.ext === value)) {
             alert("이미 추가된 확장자입니다.");
@@ -134,7 +137,7 @@ fixedCheckBoxes.forEach(box => {
                                 .find(b => b.dataset.ext === value);
             if(targetBox) {
                 boxContainer.removeChild(targetBox);
-                 updateCounter(); // 체크/체크해제 후 개수 업데이트
+                updateCounter(); // 체크/체크해제 후 개수 업데이트
             }
         }
        
